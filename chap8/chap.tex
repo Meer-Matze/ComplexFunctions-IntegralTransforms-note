@@ -141,10 +141,10 @@ f(t) = \L^{-1}[F](t) \defeq \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\inft
 \end{theorem}
 
 \begin{theorem}[初值与终值定理]
-设 $f,f'$ 均存在 Laplace 变换，且 $\lim_{s\to\infty} sF(s)$ 存在．
+设 $f,f'$ 均存在 Laplace 变换，且 $\lim\limits_{s\to\infty} sF(s)$ 存在．
 \begin{enumerate}
     \item 初值定理：$\displaystyle\lim_{t\to 0^+} f(t) = \lim_{s\to\infty} sF(s)$；
-    \item 终值定理（$f$ 的所有奇点位于 $\Re s<0$）：$\displaystyle\lim_{t\to+\infty} f(t) = \lim_{s\to 0} sF(s)$．
+    \item 终值定理（$sF(s)$ 的所有极点位于 $\Re s<0$，或在 $s=0$ 处至多为一阶极点）：$\displaystyle\lim_{t\to+\infty} f(t) = \lim_{s\to 0} sF(s)$．
 \end{enumerate}
 \end{theorem}
 
@@ -171,9 +171,8 @@ f(t) = \L^{-1}[F](t) \defeq \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\inft
 \textbf{(5)} & \L[\cos\omega t] = \dfrac{s}{s^2+\omega^2}, & \Re s > 0 \\[6pt]
 \textbf{(6)} & \L[\sinh\omega t] = \dfrac{\omega}{s^2-\omega^2}, & \Re s > \abs{\omega} \\[6pt]
 \textbf{(7)} & \L[\cosh\omega t] = \dfrac{s}{s^2-\omega^2}, & \Re s > \abs{\omega} \\[6pt]
-\textbf{(8)} & \L[t\e^{at}] = \dfrac{1}{(s-a)^2}, & \Re s > \Re a \\[6pt]
-\textbf{(9)} & \L[t\sin\omega t] = \dfrac{2\omega s}{(s^2+\omega^2)^2}, & \Re s > 0 \\[6pt]
-\textbf{(10)} & \L[t\cos\omega t] = \dfrac{s^2-\omega^2}{(s^2+\omega^2)^2}, & \Re s > 0
+\textbf{(8)} & \L[t\sin\omega t] = \dfrac{2\omega s}{(s^2+\omega^2)^2}, & \Re s > 0 \\[6pt]
+\textbf{(9)} & \L[t\cos\omega t] = \dfrac{s^2-\omega^2}{(s^2+\omega^2)^2}, & \Re s > 0
 \end{array}
 \]
 \end{theorem}
@@ -370,11 +369,11 @@ s^2 Y - s + 1 - 3(sY - 1) + 2Y = \frac{4}{s-3}
 (s^2-3s+2)Y = \frac{4}{s-3} + s - 1 - 3 = \frac{4}{s-3} + s - 4
 \]
 \[
-Y = \frac{4}{(s-1)(s-2)(s-3)} + \frac{s-4}{(s-1)(s-2)}
+Y = \frac{4}{(s-1)(s-2)(s-3)} + \frac{s-4}{(s-1)(s-2)} = \frac{5}{s-1} - \frac{6}{s-2} + \frac{2}{s-3}
 \]
-部分分式后逐项逆变换得
+逆变换得
 \[
-y(t) = 2\e^{3t} - \e^{2t}
+y(t) = 5\e^t - 6\e^{2t} + 2\e^{3t},\quad t\ge 0
 \]
 \end{solution}
 
@@ -473,7 +472,27 @@ y(t) = \frac{1}{2}\e^{t} - \frac{1}{2}\cos t + \frac{1}{2}\sin t
     \]
 \end{solution}
 
+\section{练习}
 
+\begin{exercise}
+    求微分方程 $y''(t)-2y'(t)+2y(t)=\delta(t)-2\e^t\sin t$ 在初值条件为 $y(0)=0,\;y'(0)=0$ 下的解
+\end{exercise}
+\begin{solution}
+    取 Laplace 变换：
+    \[
+    s^2Y-2sY+2Y=1-2\cdot\frac{1}{(s-1)^2+1}
+    \]
+
+    也就是
+    \[
+    Y(s)=\frac{1}{(s-1)^2+1}-\frac{2}{\bigl((s-1)^2+1\bigr)^2}
+    \]
+
+    利用 $\L^{-1}\left[\dfrac{1}{s^2+1}\right]=\sin t$，$\L^{-1}\left[\dfrac{s^2-1}{(s^2+1)^2}\right]=t\cos t$，得
+    \[
+    y(t)=e^t\sin t-e^t(\sin t-t\cos t)=\boxed{t\,e^t\cos t}\quad(t>0)
+    \]
+\end{solution}
 
 \ifx\allfiles\undefined
 \end{document}

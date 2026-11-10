@@ -16,9 +16,9 @@
 设 $f\colon\R\to\C$ 满足：
 \begin{enumerate}[label=\roman*.]
     \item Dirichlet 条件：$f$ 在 $\R$ 上分段连续，且在每个有限区间上只有有限个极值点；
-    \item 绝对可积性：$\displaystyle\int_{-\infty}^{+\infty}\abs{f(x)}\,\d x < \infty$．
+    \item 绝对可积性 $f\in L^1(\R):\;\displaystyle\int_{-\infty}^{+\infty}\abs{f(x)}\,\d x < \infty$．
 \end{enumerate}
-即$f\in L^1(\R)$，则在 $f$ 的连续点 $x$ 处有
+则
 \[
 \frac{1}{2\pi}\int_{-\infty}^{+\infty}\!\left[\int_{-\infty}^{+\infty} f(t)\e^{-i\omega t}\,\d t\right]\e^{i\omega x}\,\d\omega
 = \begin{cases}
@@ -67,7 +67,7 @@
 \begin{solution}
     \begin{enumerate}[label=(\arabic*)]
         \item \[
-        F(\omega) = \int_{0}^{\tau} E\e^{-i\omega t}\,\d t = \frac{Ei}{\omega}\left(\e^{-i\omega\tau}-1\right)
+        F(\omega) = \int_{0}^{\tau} E\e^{-i\omega t}\,\d t = \frac{iE}{\omega}\left(\e^{-i\omega\tau}-1\right)
         \]
         \item \[
         F(\omega) = \int_{-\tau}^{\tau} E\e^{-i\omega t}\,\d t = \frac{E}{-i\omega}\left[\e^{-i\omega\tau}-\e^{i\omega\tau}\right] = \frac{2E}{\omega}\sin(\omega\tau)
@@ -159,7 +159,7 @@
 \end{theorem}
 
 \begin{theorem}[对称性质]
-    设 $f\in L^1(\R)$．则
+    设 $f,F\in L^1(\R)$．则
     \[
         \F[f(-t)](\omega) = F(-\omega),\qquad
         \F[F(t)](\omega) = 2\pi f(-\omega)

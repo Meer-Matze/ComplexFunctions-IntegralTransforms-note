@@ -34,8 +34,8 @@ f'(z) \defeq \lim_{\Delta z\to 0}\frac{f(z+\Delta z)-f(z)}{\Delta z},\quad z\in 
 \begin{theorem}[Cauchy--Riemann 方程（必要条件）]
 设 $D\subseteq\C$ 为开集，$f(z)=u(x,y)+iv(x,y)$ 在 $z_0=x_0+iy_0\in D$ 处可导，且 $u,v$ 在 $(x_0,y_0)$ 处可微，则
 \[
-\frac{\partial u}{\partial x}(x_0,y_0) = \frac{\partial v}{\partial y}(x_0,y_0),\qquad
-\frac{\partial u}{\partial y}(x_0,y_0) = -\frac{\partial v}{\partial x}(x_0,y_0).
+\pdv{u}{x}(x_0,y_0) = \pdv{v}{y}(x_0,y_0),\qquad
+\pdv{u}{y}(x_0,y_0) = -\pdv{v}{x}(x_0,y_0).
 \]
 \end{theorem}
 
@@ -51,8 +51,42 @@ f'(z_0) = \frac{\partial u}{\partial x}(x_0,y_0) + i\frac{\partial v}{\partial x
 \]
 \end{theorem}
 
+\begin{example}
+    设 $f(z) = z\Re z+\overline z\,\Im z+\overline z$，求可导区域及导数．
+\end{example}
+\begin{solution}
+    将 $f(z) = z\Re z+\overline z\,\Im z+\overline z$ 写成实部和虚部的形式：
+    \begin{align*}
+        f(z) &= (x+iy)x + (x-iy)y + (x-iy)
+        = (x^2 + ixy) + (xy - iy^2) + (x - iy) \\
+        &= (x^2 + xy + x) + i(xy - y^2 - y)
+    \end{align*}
+
+    所以
+    \[
+    u(x,y) = x^2 - xy + x,\quad v(x,y) = xy - y^2 - y
+    \]
+
+    计算偏导数：
+    \[
+    \pdv{u}{x} = 2x + y + 1,\quad \pdv{u}{y} = x,\quad
+    \pdv{v}{x} = y,\quad \pdv{v}{y} = x - 2y - 1
+    \]
+    
+    检查 Cauchy--Riemann 方程：
+    \begin{align*}
+        \pdv{u}{x} &= \pdv{v}{y} \implies x + 3y + 2 = 0 \\[0.55em]
+        \pdv{u}{y} &= -\pdv{v}{x}  \implies x + y = 0
+    \end{align*}
+
+    解得 $x = 1, y = -1$．因此，$f(z)$ 只在 $z = 1 - i$ 处可导，且
+    \[
+    f'(1-i) = 2(1) + (-1) + i(0) = 1
+    \]
+\end{solution}
+
 \begin{remark}
-若 $u,v$ 在 $D$ 内连续可微，且 Cauchy--Riemann 方程在 $D$ 内处处成立，则 $f$ 在 $D$ 内解析．
+    Cauchy--Riemann 方程 $\iff$ 可导，处处可导 $\iff$ 解析
 \end{remark}
 
 \begin{example}

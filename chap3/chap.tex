@@ -146,6 +146,17 @@ f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_{\partial D}\frac{f(z)}{(z-z_0)^{n+1}}\,\d
 
 \section{练习}
 \begin{exercise}
+    设函数 $f(z) = a_0 + a_1 z$，其中 $a_0,a_1$ 是复常数，求 $\displaystyle\oint_{\abs{z}=1}\abs{f(z)}^2\,\d z$．
+\end{exercise}
+\begin{solution}
+    \[\abs{f(z)}^2 = (a_0 + a_1 z)(\overline{a_0} + \overline{a}_1\overline{z}) = \abs{a_0}^2 + \overline{a_0}a_1z + a_0\overline{a_1}\overline{z} + \abs{a_1}^2\]
+
+    显然，$|a_0|^2+|a_1|^2+\overline{a_0}a_1z$ 解析，积分为 $0$，于是
+
+    \[I = a_0\overline{a_1}\oint_{\abs{z}=1}\overline{z}\,\d z = a_0\overline{a_1}\oint_{\abs{z}=1}\frac{1}{z}\,\d z=2\pi ia_0\overline{a_1}\]
+\end{solution}
+
+\begin{exercise}
     设函数 $f(z)$ 在 $|z|<1$ 内解析，且 $\abs{f(z)}\le \dfrac{1}{1-\abs{z}}$，证明：
     \[\abs{f^{(n)}(0)}\le \frac{n!(n+1)^{n+1}}{n^n},\quad n=1,2,\dots\]
 \end{exercise}
@@ -161,6 +172,8 @@ f^{(n)}(z_0) = \frac{n!}{2\pi i}\oint_{\partial D}\frac{f(z)}{(z-z_0)^{n+1}}\,\d
     \frac{n!}{2\pi}\oint_{\abs{z}=\frac{n}{1+n}}\abs{\frac{\frac{1}{1-\frac{n}{1+n}}}{(\frac{n}{1+n})^{n+1}}}\,\d s = \frac{n!(n+1)^{n+1}}{n^n}
     \]
 \end{proof}
+
+
 \ifx\allfiles\undefined
 \end{document}
 \fi

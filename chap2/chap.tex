@@ -111,6 +111,23 @@ f'(z_0) = \frac{\partial u}{\partial x}(x_0,y_0) + i\frac{\partial v}{\partial x
     \end{enumerate}
 \end{solution}
 
+\begin{example}
+    若 $\varphi(z)$ 解析，求 $f(z) = \overline{z}\,\varphi(z)$ 的可导区域及导数．
+\end{example}
+\begin{solution}
+    \begin{align*}
+    f'(z) &= \lim_{h\to 0}\frac{\overline{z+h}\,\varphi(z+h)-\overline{z}\,\varphi(z)}{h}
+    = \lim_{h\to 0}\frac{\overline{z}\,\varphi(z+h)+\overline{h}\,\varphi(z+h)-\overline{z}\,\varphi(z)}{h} \\
+    &= \overline{z}\,\varphi'(z) + \lim_{h\to 0}\frac{\overline{h}\,\varphi(z+h)}{h}
+    \end{align*}
+
+    当 $\varphi(z) \neq 0$ 时，$\lim_{h\to 0}\frac{\overline{h}\,\varphi(z+h)}{h}$ 不存在（沿实轴和虚轴极限不同），此时 $f(z)$ 不可导．
+
+    当 $\varphi(z) = 0$ 时，$f'(z) = \overline{z}\,\varphi'(z)$．
+
+    因此，$f(z)$ 的可导区域为 $\{z\in D \mid \varphi(z) = 0\}$，且在该区域内 $f'(z) = \overline{z}\,\varphi'(z)$．
+\end{solution}
+
 \section{初等函数}
 本节约定 $z=x+iy$，$x,y\in\R$．
 
@@ -234,6 +251,21 @@ $$\overline{\sin z} = \sin \bar{z},\quad \overline{\cos z}=\cos\bar z$$
     \[
     z = \pm i\ln(5 + 2\sqrt{6}) + 2k\pi,\quad k\in\Z
     \]
+\end{solution}
+
+\begin{example}
+    计算 $\operatorname{Arctan}(1+i)$．
+\end{example}
+\begin{solution}
+    设 $w = \arctan z$，则
+    \[z = \tan w = \frac{1}{i}\cdot\frac{\e^{iw}-\e^{-iw}}{\e^{iw}+\e^{-iw}}
+    = \frac{1}{i}\cdot\frac{\e^{2iw}-1}{\e^{2iw}+1}\]
+
+    容易解得
+    \[w = -\frac{i}{2}\ln\frac{1+iz}{1-iz}\]
+
+    代入 $z = 1+i$，并使用多值对数，得
+    \[\operatorname{Arctan}(1+i) = -\frac{i}{2}\Ln\frac{1+i(1+i)}{1-i(1+i)} = -\frac{i}{2}\Ln\frac{-1+2i}{5}\]
 \end{solution}
 
 \subsection{双曲函数}

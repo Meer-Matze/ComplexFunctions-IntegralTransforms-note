@@ -52,28 +52,58 @@
 \end{definition}
 
 \begin{example}
-    求下列函数的傅里叶变换：
-    \begin{tasks}[label=(\arabic*)](2)
-        \task $\displaystyle f(t) = \begin{cases}
-            E, & 0\le t\le \tau\\
-            0, & else
-            \end{cases}$
-        \task $\displaystyle f(t) = \begin{cases}
-            E, & \abs{t}<\tau\\
-            0, & else
-            \end{cases}$
-    \end{tasks}
+    求 $f(t) = \e^{-a t^2}$ 的傅里叶变换，其中 $a>0$．
 \end{example}
 \begin{solution}
-    \begin{enumerate}[label=(\arabic*)]
-        \item \[
-        F(\omega) = \int_{0}^{\tau} E\e^{-i\omega t}\,\d t = \frac{iE}{\omega}\left(\e^{-i\omega\tau}-1\right)
-        \]
-        \item \[
-        F(\omega) = \int_{-\tau}^{\tau} E\e^{-i\omega t}\,\d t = \frac{E}{-i\omega}\left[\e^{-i\omega\tau}-\e^{i\omega\tau}\right] = \frac{2E}{\omega}\sin(\omega\tau)
-        \]
-    \end{enumerate}
+    由傅里叶变换的定义可知
+    \[
+        F(\omega) = \int_{-\infty}^{+\infty} \e^{-a t^2}\e^{-i\omega t}\,\d t = \int_{-\infty}^{+\infty} \e^{-a t^2-i\omega t}\,\d t.
+    \]
+    完全平方得
+    \[
+        -a t^2-i\omega t = -a\left(t^2+\frac{i\omega}{a}t\right) = -a\left[\left(t+\frac{i\omega}{2a}\right)^2-\frac{\omega^2}{4a^2}\right] = -a\left(t+\frac{i\omega}{2a}\right)^2+\frac{\omega^2}{4a}.
+    \]
+    因此
+    \[
+        F(\omega) = \e^{-\frac{\omega^2}{4a}}\int_{-\infty}^{+\infty} \e^{-a\left(t+\frac{i\omega}{2a}\right)^2}\,\d t.
+    \]
+    令 $u=t+\dfrac{i\omega}{2a}$，记 $b=\dfrac{\omega}{2a}\in\mathbb{R}$，则 $\d u=\d t$，且当 $t$ 沿实轴从 $-\infty$ 到 $+\infty$ 时，$u$ 沿直线
+    \[
+        L=\{u\in\mathbb{C}:\operatorname{Im} u=b\}
+    \]
+    从 $-\infty+ib$ 到 $+\infty+ib$．因此
+    \[
+        F(\omega) = \e^{-\frac{\omega^2}{4a}}\int_{L} \e^{-a u^2}\,\d u.
+    \]
+    注意到当 $\omega\neq 0$ 时 $L$ 并不是实轴，故不能直接套用高斯积分公式；下面证明沿 $L$ 的积分等于沿实轴的积分．
+
+    不妨设 $b>0$（$b<0$ 时围道取向相反，论证完全类似；$b=0$ 时无需平移）．考虑矩形围道 $C_R$，其顶点依逆时针方向依次为 $-R,\ R,\ R+ib,\ -R+ib$．由于 $\e^{-a u^2}$ 为整函数，由柯西积分定理知
+    \[
+        \oint_{C_R}\e^{-a u^2}\,\d u=0,
+    \]
+    即沿四条边的积分之和为零：
+    \[
+        \int_{-R}^{R}\e^{-a x^2}\,\d x + i\int_{0}^{b}\e^{-a(R+iy)^2}\,\d y - \int_{-R}^{R}\e^{-a(x+ib)^2}\,\d x - i\int_{0}^{b}\e^{-a(-R+iy)^2}\,\d y = 0.
+    \]
+    估计两条竖直边：当 $0\le y\le b$ 时，
+    \[
+        \left|\e^{-a(\pm R+iy)^2}\right| = \e^{-a(R^2-y^2)} \le \e^{-aR^2+ab^2},
+    \]
+    而积分区间长度为 $b$，故两条竖直边的积分均满足
+    \[
+        \left| i\int_{0}^{b}\e^{-a(\pm R+iy)^2}\,\d y \right| \le b\,\e^{-aR^2+ab^2} \xrightarrow[R\to+\infty]{} 0.
+    \]
+    令 $R\to+\infty$，得
+    \[
+        \int_{-\infty}^{+\infty}\e^{-a x^2}\,\d x = \int_{-\infty}^{+\infty}\e^{-a(x+ib)^2}\,\d x = \int_{L}\e^{-a u^2}\,\d u,
+    \]
+    即沿平移直线 $L$ 的积分与沿实轴的积分相等．再利用高斯积分公式 $\displaystyle\int_{-\infty}^{+\infty} \e^{-a u^2}\,\d u = \sqrt{\frac{\pi}{a}}$，得
+    \[
+        F(\omega) = \e^{-\frac{\omega^2}{4a}}\int_{L}\e^{-a u^2}\,\d u = \sqrt{\frac{\pi}{a}}\,\e^{-\frac{\omega^2}{4a}}.
+    \]
 \end{solution}
+
+
 
 \begin{example}
     已知 $f(t)$ 的傅里叶变换为 $F(\omega) = \dfrac{\sin\omega}{\omega}$，求 $f(t)$．
@@ -113,7 +143,7 @@
 \begin{theorem}[$\delta$ 函数的筛选性质]
     对任意连续函数 $\varphi$，任意 $t_0\in\R$，有
     \[
-        \int_{-\infty}^{+\infty}\delta(t-t_0)\varphi(t)\,\d t = \varphi(t_0)
+        \int_{-\infty}^{+\infty}\delta(t-t_0)\varphi(t)\,\d t = \varphi(t_0),\qquad\delta(t-t_0)\varphi(t) = \delta(t-t_0)\varphi(t_0)
     \]
 \end{theorem}
 
@@ -184,10 +214,10 @@
     \]
 \end{theorem}
 
-\begin{theorem}[乘 $t^n$ 性质]
+\begin{theorem}[乘 $t$ 性质]
     设 $f\in L^1(\R)$，$tf(t)\in L^1(\R)$．则 $F$ 可微且
     \[
-        \F[-it f(t)] = F'(\omega)
+        \F[t f(t)] = iF'(\omega)
     \]
 \end{theorem}
 
@@ -226,7 +256,25 @@
         \F\left[\sin\left(5t+\frac23\right)\right] = \pi i\cos\frac23[\delta(\omega+5)-\delta(\omega-5)] + \pi\sin\frac23[\delta(\omega+5)+\delta(\omega-5)]
     \]
 \end{solution}
-
+\begin{example}
+    求函数
+    \[f(t)=\begin{cases}
+        3,&t\ge2\\[-0.8em]
+        -1,&t<2
+    \end{cases}\]
+    的傅里叶变换．
+\end{example}
+\begin{solution}
+    由单位阶跃函数的定义可知
+    \[
+        f(t) = 3u(t-2)-u(t-2)-1 = 4u(t-2)-1
+    \]
+    因此
+    \[
+        \F[f(t)] = 4\F[u(t-2)]-\F[1] = 4\left(\frac{1}{i\omega}+\pi\delta(\omega)\right)\e^{-2i\omega}-2\pi\delta(\omega)
+        = 2\pi\delta(\omega)-\frac{4i}{\omega}\e^{-2i\omega}
+    \]
+\end{solution}
 
 \section{卷积}
 

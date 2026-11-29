@@ -271,19 +271,57 @@ I = 2\pi i \cdot \frac{1}{i(1-p^2)} = \frac{2\pi}{1-p^2}.
 其中求和遍历 $g(z)\e^{iaz}$ 在上半平面 $\Im z>0$ 内的全部极点．
 \end{theorem}
 
+\begin{theorem}[实轴上奇点的情形]
+    若 $Q(z)$ 在实轴上有\textbf{单}极点 $x_1,x_2,\dots,x_k$，则对应的柯西主值积分为
+    \[\operatorname{P.V.}\int_{-\infty}^{+\infty} g(x)\e^{iax}\,\d x = 2\pi i \sum_{\Im z_k>0}\Res\bigl(g(z)\e^{iaz},z_k\bigr) + \pi i \sum_{j=1}^{k}\Res\bigl(g(z)\e^{iaz},x_j\bigr),\quad a>0\]
+
+    也就是说，实轴上极点只贡献一半的留数．
+
+    \begin{myRemark}
+        对于 $\displaystyle\int_{-\infty}^{+\infty} \frac{P(x)}{Q(x)}\,\d x$ 型积分也是同样的道理，实轴上单极点只贡献一半的留数．
+    \end{myRemark}
+\end{theorem}
+
 \begin{example}
-计算 $\displaystyle I = \int_{-\infty}^{+\infty}\frac{\cos ax}{x^2+1}\,\d x,\quad a>0$
+    计算 $\displaystyle I = \int_{-\infty}^{+\infty}\frac{x\sin ax}{(x-a)(x^2+a^2)}\,\d x,\quad a>0$
 \end{example}
 \begin{solution}
-考虑 $I_1 = \displaystyle\int_{-\infty}^{+\infty}\frac{\e^{iax}}{x^2+1}\,\d x,\quad a>0$
-\[
-I_1 = 2\pi i \Res\!\left(\frac{\e^{iaz}}{z^2+1},i\right) = 2\pi i \cdot \frac{\e^{-a}}{2i} = \pi\e^{-a}.
-\]
-由 $I_1 = \displaystyle\int_{-\infty}^{+\infty}\frac{\cos ax}{x^2+1}\,\d x + i\int_{-\infty}^{+\infty}\frac{\sin ax}{x^2+1}\,\d x$，且奇函数积分为零，故
-\[
-I = \pi\e^{-a}
-\]
+    考虑复函数
+    \[
+    f(z) = \frac{z \e^{iaz}}{(z-a)(z^2+a^2)} = \frac{z \e^{iaz}}{(z-a)(z-ia)(z+ia)}.
+    \]
+    则 $I = \displaystyle\Im\left(\operatorname{P.V.}\int_{-\infty}^{+\infty} f(x)\,\d x\right)$，其中 $\operatorname{P.V.}$ 表示柯西主值（因为 $z=a$ 为实轴上的单极点）．
+
+    $f(z)$ 的极点为 $z=a$（实轴上）、$z=ia$（上半平面）、$z=-ia$（下半平面）．计算各极点处的留数：
+    \[
+    \Res(f,a) = \lim_{z\to a}(z-a)f(z) = \frac{a\e^{ia^2}}{a^2+a^2} = \frac{\e^{ia^2}}{2a},
+    \]
+    \[
+    \Res(f,ia) = \lim_{z\to ia}(z-ia)f(z) = \frac{ia\e^{-a^2}}{(ia-a)(2ia)} = -\frac{(1+i)\e^{-a^2}}{4a}.
+    \]
+
+    取上半平面半圆轮廓，在 $z=a$ 处向上绕过，由留数定理得
+    \[
+    \operatorname{P.V.}\int_{-\infty}^{+\infty} f(x)\,\d x
+    = 2\pi i\,\Res(f,ia) + \pi i\,\Res(f,a).
+    \]
+
+    代入留数计算：
+    \[
+    \begin{aligned}
+    \operatorname{P.V.}\int_{-\infty}^{+\infty} f(x)\,\d x
+    &= 2\pi i\left(-\frac{(1+i)\e^{-a^2}}{4a}\right)
+       + \pi i\left(\frac{\e^{ia^2}}{2a}\right)\\
+    &= \frac{\pi}{2a}\left[(\e^{-a^2}-\sin a^2) + i(\cos a^2-\e^{-a^2})\right].
+    \end{aligned}
+    \]
+
+    取虚部，得
+    \[
+    I = \frac{\pi}{2a}(\cos a^2 - \e^{-a^2}).
+    \]
 \end{solution}
+
 
 \section{练习}
 \begin{exercise}

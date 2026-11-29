@@ -81,7 +81,7 @@ f(t) = \L^{-1}[F](t) \defeq \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\inft
         = \frac{s^2+2}{s(s^2+4)},\qquad \Re s>0.
         \]
 
-        \item 由 $\L[\delta(t)]=1$ 与筛选性质 $\L[\delta(t)\cos t]=\cos 0=1$，又 $\L[u(t)\sin t]=\L[\sin t]=\dfrac{1}{s^2+1}$，故
+        \item 由 $\L[\delta(t)]=1$ 与筛选性质 $\delta(t)\cos t=\delta(t)\cos 0=\delta(t)$，又 $\L[u(t)\sin t]=\L[\sin t]=\dfrac{1}{s^2+1}$，故
         \[
         F(s) = 1 - \frac{1}{s^2+1} = \frac{s^2}{s^2+1},\qquad \Re s>0.
         \]
@@ -89,7 +89,7 @@ f(t) = \L^{-1}[F](t) \defeq \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\inft
 \end{solution}
 
 \section{Laplace变换的性质}
-
+\subsection{基本性质}
 \begin{theorem}[线性性质]
 设 $\L[f_1]=F_1(s)$，$\L[f_2]=F_2(s)$，$\alpha,\beta\in\C$．则
 \[
@@ -159,7 +159,7 @@ f(t) = \L^{-1}[F](t) \defeq \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\inft
 \]
 \end{theorem}
 
-\section{常用函数的Laplace变换}
+\subsection{常用函数的Laplace变换}
 
 \begin{theorem}[基本函数的 Laplace 变换]
 \[
@@ -321,34 +321,6 @@ f(t) = \L^{-1}[F](t) = \frac{1}{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty} F(
 \]
 其中 $s_k$ 为 $F(s)$ 的所有奇点，$\sigma$ 大于所有奇点的实部．
 \end{theorem}
-
-\begin{example}
-求 $F(s)=\dfrac{s+3}{(s+1)(s-2)}$ 的 Laplace 逆变换．
-\end{example}
-\begin{solution}
-部分分式分解：
-\[
-F(s) = \frac{A}{s+1} + \frac{B}{s-2},
-\]
-其中 $A = \dfrac{(-1)+3}{(-1)-2} = -\dfrac{2}{3}$，$B = \dfrac{2+3}{2+1} = \dfrac{5}{3}$．故
-\[
-f(t) = -\frac{2}{3}\e^{-t} + \frac{5}{3}\e^{2t},\quad t\ge 0
-\]
-\end{solution}
-
-\begin{example}
-求 $F(s)=\dfrac{1}{s(s^2+4)}$ 的 Laplace 逆变换．
-\end{example}
-\begin{solution}
-部分分式：
-\[
-F(s) = \frac{1}{s(s^2+4)} = \frac{1}{4s} - \frac{s}{4(s^2+4)}
-\]
-故
-\[
-f(t) = \frac{1}{4} - \frac{1}{4}\cos 2t = \frac{1}{4}(1-\cos 2t)
-\]
-\end{solution}
 
 \section{Laplace变换的应用}
 
